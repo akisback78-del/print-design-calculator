@@ -3,160 +3,412 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Print Design Calculator V2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Print Design Calculator</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f4f8;color:#202b3c;font-family:Arial,sans-serif}
-header{background:#172b4d;color:white;padding:28px 16px;text-align:center}
-header h1{margin:0 0 8px}
-main{max-width:1050px;margin:30px auto;padding:0 16px}
-.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
-button{padding:12px 17px;border:0;border-radius:8px;background:#e1e8f2;color:#172b4d;font-weight:bold;cursor:pointer}
-button.active,.primary{background:#1769d2;color:white}
-.card{background:white;padding:24px;border-radius:14px;box-shadow:0 3px 15px #0000000b;margin-bottom:18px}
-.panel{display:none}.panel.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:16px}
-label{display:block;font-weight:bold;font-size:14px;margin-bottom:7px}
-input,select{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:7px;font-size:16px}
-.result{background:#edf5ff;padding:16px;border-radius:9px;margin-top:17px;line-height:1.8}
-.muted{color:#68758a;font-size:13px}
-.preview-wrap{overflow:auto;background:#e9edf3;padding:16px;border-radius:10px;margin-top:18px}
-#sheetPreview{display:block;background:white;border:1px solid #aeb8c7;max-width:100%;height:auto;margin:auto}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.stats span{background:#edf5ff;padding:9px 12px;border-radius:7px;font-size:13px}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f5f9;
+  color:#202938;
+}
+header{
+  background:#172554;
+  color:white;
+  padding:24px 18px;
+  text-align:center;
+}
+header h1{margin:0;font-size:26px}
+header p{margin:8px 0 0;color:#cbd5e1}
+.container{max-width:1050px;margin:25px auto;padding:0 15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{
+  border:0;padding:12px 18px;border-radius:8px;
+  background:#e2e8f0;color:#1e293b;font-weight:bold;cursor:pointer
+}
+.tab.active{background:#2563eb;color:white}
+.panel{
+  display:none;background:white;padding:22px;border-radius:12px;
+  box-shadow:0 3px 14px #0000000d
+}
+.panel.active{display:block}
+h2{margin-top:0;font-size:21px}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:15px
+}
+.field label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px}
+input,select{
+  width:100%;padding:11px;border:1px solid #cbd5e1;
+  border-radius:7px;font-size:15px;background:white
+}
+button.primary{
+  margin-top:18px;background:#2563eb;color:white;border:0;
+  border-radius:7px;padding:12px 20px;font-size:15px;
+  font-weight:bold;cursor:pointer
+}
+.result{
+  margin-top:20px;padding:16px;background:#eff6ff;
+  border:1px solid #bfdbfe;border-radius:9px
+}
+.result strong{color:#1d4ed8}
+.small{font-size:13px;color:#64748b;margin-top:7px}
+.preview-wrap{
+  margin-top:20px;background:#f8fafc;border:1px solid #e2e8f0;
+  border-radius:10px;padding:15px;overflow:hidden
+}
+.preview-title{font-weight:bold;margin-bottom:12px}
+#sheetPreview{
+  width:100%;height:auto;display:block;max-height:650px;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:10px;margin-top:15px
+}
+.stat{
+  background:#f8fafc;border:1px solid #e2e8f0;
+  border-radius:8px;padding:12px
+}
+.stat span{display:block;font-size:12px;color:#64748b;margin-bottom:5px}
+.stat strong{font-size:20px;color:#1e40af}
+@media(max-width:600px){
+  header h1{font-size:21px}
+  .panel{padding:15px}
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>Print Design Calculator V2</h1>
-<p>Professional tools for Graphic Designers & Printers</p>
+  <h1>Print Design Calculator</h1>
+  <p>Useful tools for printing and graphic design</p>
 </header>
-<main>
-<div class="tabs">
-<button class="active" onclick="showPanel('unit',this)">Unit Converter</button>
-<button onclick="showPanel('dpi',this)">DPI Calculator</button>
-<button onclick="showPanel('sticker',this)">Sticker Layout</button>
-</div>
 
-<section id="unit" class="panel active card">
-<h2>Unit Converter</h2>
-<div class="grid">
-<div><label>Enter Size</label><input id="unitInput" type="number" value="10" min="0" step="any"></div>
-<div><label>Convert From</label>
-<select id="unitFrom"><option value="in">Inches</option><option value="cm">Centimeters</option><option value="mm">Millimeters</option></select></div>
-</div>
-<button class="primary" onclick="convertUnit()">Convert</button>
-<div class="result" id="unitResult">Enter a size to convert.</div>
-</section>
+<div class="container">
+  <div class="tabs">
+    <button class="tab active" data-tab="unit">Unit Converter</button>
+    <button class="tab" data-tab="dpi">DPI Calculator</button>
+    <button class="tab" data-tab="sticker">Sticker Layout</button>
+  </div>
 
-<section id="dpi" class="panel card">
-<h2>Pixel Calculator</h2>
-<div class="grid">
-<div><label>Width (Inches)</label><input id="dpiW" type="number" value="10" min="0.01" step="any"></div>
-<div><label>Height (Inches)</label><input id="dpiH" type="number" value="12" min="0.01" step="any"></div>
-<div><label>DPI</label><select id="dpiValue"><option>72</option><option>150</option><option selected>300</option><option>600</option></select></div>
-</div>
-<button class="primary" onclick="calculatePixels()">Calculate Pixels</button>
-<div class="result" id="dpiResult">Pixel dimensions will appear here.</div>
-</section>
+  <!-- UNIT CONVERTER -->
+  <section class="panel active" id="unit">
+    <h2>Unit Converter</h2>
+    <div class="grid">
+      <div class="field">
+        <label>Enter Value</label>
+        <input type="number" id="unitValue" value="1" min="0" step="any">
+      </div>
+      <div class="field">
+        <label>From</label>
+        <select id="unitFrom">
+          <option value="inch">Inches</option>
+          <option value="cm">Centimeters</option>
+          <option value="mm">Millimeters</option>
+          <option value="feet">Feet</option>
+          <option value="px">Pixels</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>To</label>
+        <select id="unitTo">
+          <option value="mm">Millimeters</option>
+          <option value="inch">Inches</option>
+          <option value="cm">Centimeters</option>
+          <option value="feet">Feet</option>
+          <option value="px">Pixels</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>DPI (for pixel conversion)</label>
+        <input type="number" id="unitDpi" value="300" min="1">
+      </div>
+    </div>
+    <button class="primary" onclick="convertUnit()">Convert</button>
+    <div class="result" id="unitResult">Result will appear here.</div>
+    <p class="small">Pixel conversion uses the DPI value entered above.</p>
+  </section>
 
-<section id="sticker" class="panel card">
-<h2>Sticker Sheet Layout Calculator</h2>
-<p class="muted">Enter sheet and sticker dimensions in inches. Compare both orientations and preview the selected layout.</p>
-<div class="grid">
-<div><label>Sheet Width (in)</label><input id="sheetW" type="number" value="13" min="0.01" step="any"></div>
-<div><label>Sheet Height (in)</label><input id="sheetH" type="number" value="19" min="0.01" step="any"></div>
-<div><label>Sticker Width (in)</label><input id="stickerW" type="number" value="2" min="0.01" step="any"></div>
-<div><label>Sticker Height (in)</label><input id="stickerH" type="number" value="3" min="0.01" step="any"></div>
-<div><label>Gap between stickers (in)</label><input id="stickerGap" type="number" value="0.1" min="0" step="any"></div>
-<div><label>Outer margin (in)</label><input id="sheetMargin" type="number" value="0.25" min="0" step="any"></div>
-</div>
-<div class="grid">
-<div><label>Preview orientation</label>
-<select id="orientation">
-<option value="best">Best count</option>
-<option value="portrait">Sticker Portrait</option>
-<option value="landscape">Sticker Landscape</option>
-</select></div>
-</div>
-<button class="primary" onclick="calculateSheet()">Calculate & Preview</button>
-<div class="result" id="stickerResult">Enter dimensions and calculate.</div>
-<div class="preview-wrap">
-<canvas id="sheetPreview" width="650" height="900"></canvas>
-</div>
-<div class="muted" style="margin-top:10px">Preview is schematic. Cutting bleed, printer margins and machine clearance must be checked separately.</div>
-</section>
+  <!-- DPI CALCULATOR -->
+  <section class="panel" id="dpi">
+    <h2>DPI Calculator</h2>
+    <div class="grid">
+      <div class="field">
+        <label>Image Width (Pixels)</label>
+        <input type="number" id="pixelWidth" value="3000" min="1">
+      </div>
+      <div class="field">
+        <label>Image Height (Pixels)</label>
+        <input type="number" id="pixelHeight" value="4500" min="1">
+      </div>
+      <div class="field">
+        <label>Required DPI</label>
+        <input type="number" id="requiredDpi" value="300" min="1">
+      </div>
+    </div>
+    <button class="primary" onclick="calculateDPI()">Calculate Print Size</button>
+    <div class="result" id="dpiResult">Print size will appear here.</div>
+  </section>
 
-<p class="muted">Print Design Calculator V2 • Open Source Project</p>
-</main>
+  <!-- STICKER LAYOUT -->
+  <section class="panel" id="sticker">
+    <h2>Sticker Layout Calculator</h2>
+    <div class="grid">
+      <div class="field">
+        <label>Sheet Width (inches)</label>
+        <input type="number" id="sheetWidth" value="13" min="0.01" step="any">
+      </div>
+      <div class="field">
+        <label>Sheet Height (inches)</label>
+        <input type="number" id="sheetHeight" value="19" min="0.01" step="any">
+      </div>
+      <div class="field">
+        <label>Sticker Width (inches)</label>
+        <input type="number" id="stickerWidth" value="2" min="0.01" step="any">
+      </div>
+      <div class="field">
+        <label>Sticker Height (inches)</label>
+        <input type="number" id="stickerHeight" value="3" min="0.01" step="any">
+      </div>
+      <div class="field">
+        <label>Gap Between Stickers (inches)</label>
+        <input type="number" id="stickerGap" value="0.1" min="0" step="any">
+      </div>
+      <div class="field">
+        <label>Outer Margin (inches)</label>
+        <input type="number" id="outerMargin" value="0.25" min="0" step="any">
+      </div>
+      <div class="field">
+        <label>Preview Orientation</label>
+        <select id="orientation">
+          <option value="best">Best Count</option>
+          <option value="portrait">Sticker Portrait</option>
+          <option value="landscape">Sticker Landscape</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="primary" onclick="calculateSheet()">Calculate Layout</button>
+
+    <div class="result" id="stickerResult">
+      Enter your sheet and sticker dimensions to calculate.
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <span>Stickers per Sheet</span>
+        <strong id="totalCount">0</strong>
+      </div>
+      <div class="stat">
+        <span>Columns</span>
+        <strong id="columnCount">0</strong>
+      </div>
+      <div class="stat">
+        <span>Rows</span>
+        <strong id="rowCount">0</strong>
+      </div>
+      <div class="stat">
+        <span>Selected Layout</span>
+        <strong id="selectedLayout">-</strong>
+      </div>
+    </div>
+
+    <div class="preview-wrap">
+      <div class="preview-title">Sheet Preview</div>
+      <svg id="sheetPreview" viewBox="0 0 600 800"
+           xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-label="Sticker sheet layout preview">
+        <text x="300" y="400" text-anchor="middle" fill="#64748b">
+          Your layout preview will appear here
+        </text>
+      </svg>
+      <p class="small">Preview is a layout guide. Actual print dimensions are based on the values entered.</p>
+    </div>
+  </section>
+</div>
 
 <script>
-function val(id){return Number(document.getElementById(id).value)}
-function showPanel(id,btn){
-document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
-document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-btn.classList.add('active');
-}
+const $ = id => document.getElementById(id);
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    button.classList.add("active");
+    $(button.dataset.tab).classList.add("active");
+  });
+});
+
 function convertUnit(){
-const v=val('unitInput'),u=document.getElementById('unitFrom').value;
-if(!Number.isFinite(v)||v<0){alert('Enter a valid size');return}
-const mm=u==='mm'?v:u==='cm'?v*10:v*25.4;
-document.getElementById('unitResult').innerHTML=
-`Inches: <b>${(mm/25.4).toFixed(4)}</b><br>Centimeters: <b>${(mm/10).toFixed(3)}</b><br>Millimeters: <b>${mm.toFixed(2)}</b>`;
+  const value = Number($("unitValue").value);
+  const from = $("unitFrom").value;
+  const to = $("unitTo").value;
+  const dpi = Number($("unitDpi").value);
+
+  if(!Number.isFinite(value) || value < 0 || !Number.isFinite(dpi) || dpi <= 0){
+    $("unitResult").textContent = "Please enter valid values and DPI.";
+    return;
+  }
+
+  const toInches = {
+    inch: value,
+    cm: value / 2.54,
+    mm: value / 25.4,
+    feet: value * 12,
+    px: value / dpi
+  };
+
+  const inches = toInches[from];
+  const results = {
+    inch: inches,
+    cm: inches * 2.54,
+    mm: inches * 25.4,
+    feet: inches / 12,
+    px: inches * dpi
+  };
+
+  $("unitResult").innerHTML =
+    "<strong>" + results[to].toLocaleString(undefined,{maximumFractionDigits:4}) +
+    " " + to + "</strong>";
 }
-function calculatePixels(){
-const w=val('dpiW'),h=val('dpiH'),d=val('dpiValue');
-if(w<=0||h<=0){alert('Enter valid dimensions');return}
-document.getElementById('dpiResult').innerHTML=
-`Pixel Width: <b>${Math.round(w*d).toLocaleString()} px</b><br>Pixel Height: <b>${Math.round(h*d).toLocaleString()} px</b><br>Resolution: ${d} DPI`;
+
+function calculateDPI(){
+  const w = Number($("pixelWidth").value);
+  const h = Number($("pixelHeight").value);
+  const dpi = Number($("requiredDpi").value);
+
+  if(w <= 0 || h <= 0 || dpi <= 0 || ![w,h,dpi].every(Number.isFinite)){
+    $("dpiResult").textContent = "Please enter valid positive values.";
+    return;
+  }
+
+  const widthIn = w / dpi;
+  const heightIn = h / dpi;
+
+  $("dpiResult").innerHTML =
+    "<strong>Print Width: " + widthIn.toFixed(2) + " inches</strong><br>" +
+    "<strong>Print Height: " + heightIn.toFixed(2) + " inches</strong><br>" +
+    "<span class='small'>" + (widthIn*25.4).toFixed(1) + " × " +
+    (heightIn*25.4).toFixed(1) + " mm</span>";
 }
-function layoutCount(sw,sh,tw,th,g,m){
-const usableW=sw-2*m,usableH=sh-2*m;
-if(usableW<=0||usableH<=0)return {count:0,cols:0,rows:0};
-const cols=Math.max(0,Math.floor((usableW+g)/(tw+g)+1e-9));
-const rows=Math.max(0,Math.floor((usableH+g)/(th+g)+1e-9));
-return {count:cols*rows,cols,rows};
+
+function layoutCount(sheetW,sheetH,stickerW,stickerH,gap,margin){
+  const usableW = sheetW - 2*margin;
+  const usableH = sheetH - 2*margin;
+  if(usableW <= 0 || usableH <= 0) return {cols:0,rows:0,count:0};
+
+  const cols = Math.floor((usableW + gap) / (stickerW + gap) + 1e-9);
+  const rows = Math.floor((usableH + gap) / (stickerH + gap) + 1e-9);
+  return {cols,rows,count:cols*rows};
 }
+
 function calculateSheet(){
-const sw=val('sheetW'),sh=val('sheetH'),tw=val('stickerW'),th=val('stickerH'),g=val('stickerGap'),m=val('sheetMargin');
-if([sw,sh,tw,th,g,m].some(x=>!Number.isFinite(x)||x<0)||sw<=0||sh<=0||tw<=0||th<=0||2*m>=sw||2*m>=sh){
-alert('Please enter valid sheet, sticker, gap and margin values.');return;
+  const sw = Number($("sheetWidth").value);
+  const sh = Number($("sheetHeight").value);
+  const tw = Number($("stickerWidth").value);
+  const th = Number($("stickerHeight").value);
+  const gap = Number($("stickerGap").value);
+  const margin = Number($("outerMargin").value);
+  const mode = $("orientation").value;
+
+  if(![sw,sh,tw,th,gap,margin].every(Number.isFinite) ||
+     sw <= 0 || sh <= 0 || tw <= 0 || th <= 0 || gap < 0 || margin < 0){
+    $("stickerResult").textContent = "Please enter valid positive dimensions. Gap and margin cannot be negative.";
+    $("totalCount").textContent = "0";
+    $("columnCount").textContent = "0";
+    $("rowCount").textContent = "0";
+    $("selectedLayout").textContent = "-";
+    $("sheetPreview").innerHTML = "";
+    return;
+  }
+
+  const portrait = layoutCount(sw,sh,tw,th,gap,margin);
+  const landscape = layoutCount(sw,sh,th,tw,gap,margin);
+
+  let chosen, stickerW, stickerH, label;
+
+  if(mode === "portrait"){
+    chosen = portrait;
+    stickerW = tw;
+    stickerH = th;
+    label = "Portrait";
+  } else if(mode === "landscape"){
+    chosen = landscape;
+    stickerW = th;
+    stickerH = tw;
+    label = "Landscape";
+  } else if(portrait.count >= landscape.count){
+    chosen = portrait;
+    stickerW = tw;
+    stickerH = th;
+    label = "Portrait";
+  } else {
+    chosen = landscape;
+    stickerW = th;
+    stickerH = tw;
+    label = "Landscape";
+  }
+
+  $("totalCount").textContent = chosen.count;
+  $("columnCount").textContent = chosen.cols;
+  $("rowCount").textContent = chosen.rows;
+  $("selectedLayout").textContent = label;
+
+  $("stickerResult").innerHTML =
+    "<strong>Best Count: " + Math.max(portrait.count,landscape.count) +
+    " stickers per sheet</strong><br>" +
+    "Portrait: " + portrait.count + " stickers (" + portrait.cols + " columns × " + portrait.rows + " rows)<br>" +
+    "Landscape: " + landscape.count + " stickers (" + landscape.cols + " columns × " + landscape.rows + " rows)<br>" +
+    "Preview showing: <strong>" + label + "</strong>";
+
+  drawSheet(sw,sh,stickerW,stickerH,gap,margin,chosen);
 }
-const p=layoutCount(sw,sh,tw,th,g,m);
-const l=layoutCount(sw,sh,th,tw,g,m);
-const mode=document.getElementById('orientation').value;
-let selected=mode==='portrait'?p:mode==='landscape'?l:(p.count>=l.count?p:l);
-let label=mode==='portrait'?'Portrait':mode==='landscape'?'Landscape':(p.count>=l.count?'Portrait':'Landscape');
-document.getElementById('stickerResult').innerHTML=
-`<b>Portrait layout:</b> ${p.count} stickers (${p.cols} columns × ${p.rows} rows)<br>
-<b>Landscape layout:</b> ${l.count} stickers (${l.cols} columns × ${l.rows} rows)<br>
-<div class="stats"><span>Selected: ${label}</span><span>Maximum count: ${Math.max(p.count,l.count)}</span></div>`;
-drawSheet(sw,sh,tw,th,g,m,selected,label);
+
+function drawSheet(sw,sh,tw,th,gap,margin,layout){
+  const svg = $("sheetPreview");
+  const maxW = 540;
+  const maxH = 700;
+  const scale = Math.min(maxW/sw,maxH/sh);
+  const sheetPxW = sw*scale;
+  const sheetPxH = sh*scale;
+  const offsetX = (600-sheetPxW)/2;
+  const offsetY = (760-sheetPxH)/2;
+
+  let content = "";
+  content += `<rect x="${offsetX}" y="${offsetY}" width="${sheetPxW}" height="${sheetPxH}" fill="#ffffff" stroke="#334155" stroke-width="2"/>`;
+
+  const mx = margin*scale;
+  const my = margin*scale;
+  content += `<rect x="${offsetX+mx}" y="${offsetY+my}" width="${Math.max(0,sheetPxW-2*mx)}" height="${Math.max(0,sheetPxH-2*my)}" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/>`;
+
+  let number = 1;
+  for(let r=0;r<layout.rows;r++){
+    for(let c=0;c<layout.cols;c++){
+      const x = offsetX + mx + c*(tw+gap)*scale;
+      const y = offsetY + my + r*(th+gap)*scale;
+      const w = tw*scale;
+      const h = th*scale;
+
+      content += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>`;
+
+      const fontSize = Math.max(8,Math.min(16,Math.min(w,h)*0.28));
+      content += `<text x="${x+w/2}" y="${y+h/2}" text-anchor="middle" dominant-baseline="middle" font-size="${fontSize}" font-family="Arial" fill="#1e40af">${number}</text>`;
+      number++;
+    }
+  }
+
+  svg.setAttribute("viewBox","0 0 600 800");
+  svg.innerHTML = content;
 }
-function drawSheet(sw,sh,tw,th,g,m,layout,label){
-const canvas=document.getElementById('sheetPreview');
-const ctx=canvas.getContext('2d');
-const maxW=650,maxH=900;
-const scale=Math.min(maxW/sw,maxH/sh);
-canvas.width=Math.round(sw*scale);
-canvas.height=Math.round(sh*scale);
-ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
-ctx.strokeStyle='#24364d';ctx.lineWidth=2;ctx.strokeRect(1,1,canvas.width-2,canvas.height-2);
-ctx.setLineDash([6,4]);ctx.strokeStyle='#d18a32';
-ctx.strokeRect(m*scale,m*scale,(sw-2*m)*scale,(sh-2*m)*scale);
-ctx.setLineDash([]);
-ctx.fillStyle='#1769d2';ctx.strokeStyle='#124b91';ctx.lineWidth=1;
-for(let r=0;r<layout.rows;r++){
-for(let c=0;c<layout.cols;c++){
-const x=(m+c*(tw+g))*scale,y=(m+r*(th+g))*scale;
-ctx.fillRect(x,y,tw*scale,th*scale);
-ctx.strokeRect(x,y,tw*scale,th*scale);
-}}
-ctx.fillStyle='#172b4d';ctx.font='bold 13px Arial';
-ctx.fillText(`${label}: ${layout.count} stickers`,8,18);
-}
+
+// Changing orientation immediately refreshes the layout and preview.
+$("orientation").addEventListener("change",calculateSheet);
+
+// Initial calculations
+convertUnit();
+calculateDPI();
+calculateSheet();
 </script>
 </body>
 </html>
