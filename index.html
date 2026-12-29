@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Print Design Calculator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f9;color:#202b3c;font-family:Arial,sans-serif}
+header{background:#172b4d;color:white;padding:28px 7%;text-align:center}
+header h1{margin:0 0 8px}
+main{max-width:1000px;margin:30px auto;padding:0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+button{border:0;padding:12px 17px;border-radius:8px;cursor:pointer;background:#e0e7f2;color:#172b4d;font-weight:bold}
+button.active,.primary{background:#1769d2;color:white}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 3px 15px #0000000c;margin-bottom:18px}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+label{display:block;font-size:14px;font-weight:bold;margin-bottom:7px}
+input,select{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:7px;font-size:16px}
+.result{background:#edf5ff;padding:16px;border-radius:9px;margin-top:18px;line-height:1.8}
+.small{color:#697586;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>Print Design Calculator</h1>
+<p>Smart tools for Graphic Designers & Printing Professionals</p>
+</header>
+<main>
+<div class="tabs">
+<button class="active" onclick="show('convert',this)">Unit Converter</button>
+<button onclick="show('dpi',this)">DPI Calculator</button>
+<button onclick="show('sheet',this)">Sticker Sheet</button>
+</div>
+
+<section id="convert" class="panel active card">
+<h2>Inch / CM / MM Converter</h2>
+<div class="grid">
+<div><label>Enter Size</label><input id="size" type="number" value="10" min="0" step="any"></div>
+<div><label>Convert From</label><select id="unit"><option value="in">Inches</option><option value="cm">CM</option><option value="mm">MM</option></select></div>
+</div>
+<button class="primary" onclick="convert()">Convert Size</button>
+<div class="result" id="conversion">Results will appear here.</div>
+</section>
+
+<section id="dpi" class="panel card">
+<h2>Pixel & DPI Calculator</h2>
+<div class="grid">
+<div><label>Width (Inches)</label><input id="pw" type="number" value="10" min="0" step="any"></div>
+<div><label>Height (Inches)</label><input id="ph" type="number" value="12" min="0" step="any"></div>
+<div><label>DPI</label><select id="dpiValue"><option>72</option><option>150</option><option selected>300</option><option>600</option></select></div>
+</div>
+<button class="primary" onclick="pixels()">Calculate Pixels</button>
+<div class="result" id="pixelResult">Pixel dimensions will appear here.</div>
+</section>
+
+<section id="sheet" class="panel card">
+<h2>Sticker Sheet Calculator</h2>
+<div class="grid">
+<div><label>Sheet Width (Inches)</label><input id="sw" type="number" value="13" min="0" step="any"></div>
+<div><label>Sheet Height (Inches)</label><input id="sh" type="number" value="19" min="0" step="any"></div>
+<div><label>Sticker Width (Inches)</label><input id="tw" type="number" value="2" min="0" step="any"></div>
+<div><label>Sticker Height (Inches)</label><input id="th" type="number" value="3" min="0" step="any"></div>
+<div><label>Gap (Inches)</label><input id="gap" type="number" value="0.1" min="0" step="any"></div>
+<div><label>Sheet Margin (Inches)</label><input id="margin" type="number" value="0.25" min="0" step="any"></div>
+</div>
+<button class="primary" onclick="stickers()">Calculate Stickers</button>
+<div class="result" id="stickerResult">Sticker count will appear here.</div>
+</section>
+<p class="small">Print Design Calculator • Free Open Source Project</p>
+</main>
+<script>
+function show(id,btn){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+btn.classList.add('active');
+}
+function convert(){
+let v=Number(document.getElementById('size').value);
+let u=document.getElementById('unit').value;
+if(!Number.isFinite(v)||v<0)return alert('Enter a valid size');
+let inch=u==='in'?v:u==='cm'?v/2.54:v/25.4;
+document.getElementById('conversion').innerHTML=
+`Inches: ${inch.toFixed(4)} in<br>Centimeters: ${(inch*2.54).toFixed(3)} cm<br>Millimeters: ${(inch*25.4).toFixed(2)} mm`;
+}
+function pixels(){
+let w=Number(pw.value),h=Number(ph.value),d=Number(dpiValue.value);
+if(w<=0||h<=0)return alert('Enter valid dimensions');
+pixelResult.innerHTML=`Pixel Width: <b>${Math.round(w*d)} px</b><br>Pixel Height: <b>${Math.round(h*d)} px</b><br>Resolution: ${d} DPI`;
+}
+function stickers(){
+let swv=Number(sw.value),shv=Number(sh.value),twv=Number(tw.value),thv=Number(th.value),g=Number(gap.value),m=Number(margin.value);
+if([swv,shv,twv,thv,g,m].some(v=>!Number.isFinite(v)||v<0)||twv===0||thv===0||swv<=2*m||shv<=2*m)return alert('Check your dimensions');
+let usableW=swv-2*m,usableH=shv-2*m;
+function count(a,b){return Math.floor((usableW+g)/(a+g))*Math.floor((usableH+g)/(b+g))}
+let normal=count(twv,thv),rotated=count(thv,twv);
+let best=Math.max(normal,rotated);
+stickerResult.innerHTML=`Normal layout: ${normal} stickers<br>Rotated layout: ${rotated} stickers<br><b>Maximum: ${best} stickers</b><br><span class="small">Assumes rectangular stickers, equal gaps and margins. Actual cutting clearance may reduce the count.</span>`;
+}
+</script>
+</body>
+</html>
