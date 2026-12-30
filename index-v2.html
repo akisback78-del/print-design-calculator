@@ -3,253 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Print Design Calculator</title>
+<title>Print Design Calculator PRO</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#202938}
-header{background:#172554;color:white;padding:24px 18px;text-align:center}
-header h1{margin:0;font-size:26px}
-header p{margin:8px 0 0;color:#cbd5e1}
-.container{max-width:1050px;margin:25px auto;padding:0 15px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tab{border:0;padding:12px 18px;border-radius:8px;background:#e2e8f0;color:#1e293b;font-weight:bold;cursor:pointer}
-.tab.active{background:#2563eb;color:white}
-.panel{display:none;background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #0000000d}
-.panel.active{display:block}
-h2{margin-top:0;font-size:21px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.field label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px}
-input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;background:white}
-button.primary{margin-top:18px;background:#2563eb;color:white;border:0;border-radius:7px;padding:12px 20px;font-size:15px;font-weight:bold;cursor:pointer}
-.result{margin-top:20px;padding:16px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;line-height:1.7}
-.result strong{color:#1d4ed8}
-.small{font-size:13px;color:#64748b;margin-top:7px}
-.preview-wrap{margin-top:20px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:15px;overflow:hidden}
-.preview-title{font-weight:bold;margin-bottom:12px}
-#sheetPreview{width:100%;height:auto;display:block;max-height:650px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:15px}
-.stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px}
-.stat span{display:block;font-size:12px;color:#64748b;margin-bottom:5px}
-.stat strong{font-size:20px;color:#1e40af}
-.section-gap{margin-top:30px;padding-top:22px;border-top:1px solid #e2e8f0}
-@media(max-width:600px){header h1{font-size:21px}.panel{padding:15px}}
+:root{--green:#155b3c;--green2:#26734e;--sage:#eaf0df;--cream:#fbf7ef;--paper:#fffdf9;--ink:#18251e;--muted:#69766d;--orange:#df7b2d;--line:#e8dfd1;--peach:#fff0dc;--shadow:0 5px 18px rgba(54,67,48,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.topbar{height:82px;background:#fffdf9;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:26px;padding:10px 24px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;min-width:270px}.brandmark{font-size:34px;color:var(--orange)}.brand strong{display:block;font-size:21px;line-height:1.05}.brand small{font-size:11px;color:var(--muted)}.pro{background:#f6a33c;color:#fff;padding:4px 8px;border-radius:9px;font-size:11px;margin-left:5px}
+.topnav{display:flex;gap:8px;align-items:center;flex:1;overflow:auto}.navbtn{white-space:nowrap;border:1px solid var(--line);background:#fffaf2;border-radius:15px;padding:12px 16px;font-weight:700;color:#26362c;box-shadow:var(--shadow)}.navbtn.active{background:var(--green);color:white;border-color:var(--green)}.user{white-space:nowrap;font-size:13px;font-weight:bold}
+.shell{display:grid;grid-template-columns:236px minmax(0,1fr);gap:16px;padding:16px;max-width:1800px;margin:auto}.sidebar{background:linear-gradient(180deg,#edf2e4,#e4ecd8);border:1px solid #dbe4d0;border-radius:22px;padding:16px 12px;min-height:calc(100vh - 116px)}.sideitem{display:flex;align-items:center;gap:13px;padding:14px 13px;border-radius:13px;margin:4px 0;font-weight:700;color:#27382d}.sideitem.active{background:var(--green);color:white;box-shadow:0 4px 12px #155b3c24}.sideicon{font-size:20px;width:25px;text-align:center}.promo{margin-top:80px;background:#ffe4c4;border:5px solid white;border-radius:20px;padding:18px 12px;text-align:center;color:#253329}.promo .printer{font-size:48px}.promo strong{display:block;font-size:19px;margin:8px 0}.promo small{line-height:1.4}
+main{min-width:0}.pagehead{background:linear-gradient(105deg,#fffdf9 65%,#edf2df);border:1px solid var(--line);border-radius:20px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:14px}.pagehead h1{font-size:27px;margin:0 0 6px}.pagehead p{margin:0;color:var(--muted)}.headicon{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:16px;background:#ffead4;color:var(--orange);font-size:28px;margin-right:14px;vertical-align:middle}.head-actions{display:flex;gap:8px}.softbtn{border:1px solid var(--line);background:white;border-radius:12px;padding:11px 16px;font-weight:bold;color:#25352b;box-shadow:var(--shadow)}
+.tooltabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.tooltab{border:1px solid var(--line);background:#fffdf9;padding:12px 18px;border-radius:14px;font-weight:bold;box-shadow:var(--shadow)}.tooltab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}
+.sticker-layout{display:grid;grid-template-columns:minmax(270px,350px) minmax(330px,1fr) minmax(280px,350px);gap:12px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow);min-width:0}.section-card{padding:12px 13px;margin-bottom:9px}.section-title{display:flex;align-items:center;gap:9px;background:linear-gradient(90deg,#edf3df,#f8f7ed);border-radius:11px;padding:8px 10px;margin:-1px -1px 10px;font-size:17px}.section-title span{color:var(--orange);font-size:19px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#3c4a40}.field input,.field select{width:100%;min-width:0;padding:10px;border:1px solid #d9d3c9;border-radius:10px;background:white;color:#1f2a23;box-shadow:inset 0 1px 2px #00000008}.field.full{grid-column:1/-1}
+.orientation{display:flex;gap:8px}.choice{flex:1;border:1px solid #d9d3c9;border-radius:11px;padding:10px 8px;background:white;font-weight:bold}.choice.active{background:#edf6e8;border:1.5px solid var(--green2);color:var(--green)}
+.qty-card{background:linear-gradient(135deg,#fff2df,#fff8ee);border:1px solid #f0dfc5}.qtyrow{display:grid;grid-template-columns:1fr 112px;align-items:center;gap:8px;margin:8px 0;font-size:13px;font-weight:700}.qtyrow input{width:100%;padding:9px;border:1px solid #d9d3c9;border-radius:9px}.radio{accent-color:var(--green);margin-right:6px}.actions{display:flex;gap:8px;margin-top:10px}.primary{border:0;background:var(--green);color:#fff;border-radius:13px;padding:13px 16px;font-weight:bold;box-shadow:0 4px 12px #155b3c24}.secondary{border:1px solid var(--line);background:white;border-radius:13px;padding:12px 15px;font-weight:bold}
+.preview-card{padding:14px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.preview-head h2{font-size:19px;margin:0}.zoom{font-size:12px;color:var(--muted)}#sheetPreview{display:block;width:100%;height:auto;max-height:760px;background:#f5f6f1;border-radius:12px;border:1px solid #ece8df}
+.summary-card{margin-bottom:10px}.summary-title{font-size:17px;font-weight:bold;background:#edf3df;border-radius:11px;padding:9px 10px;margin-bottom:9px}.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.summary-metric{text-align:center;border-right:1px solid var(--line);padding:6px 2px}.summary-metric:last-child{border:0}.summary-metric b{display:block;font-size:22px;color:var(--green)}.summary-metric small{font-size:11px;color:var(--muted)}.summary-line{display:flex;justify-content:space-between;gap:10px;padding:8px 3px;border-bottom:1px solid #eee8df;font-size:13px}.summary-line:last-child{border:0}.summary-line strong{font-size:14px}.cost-card{background:#fff7e9}.cost-total{background:#ffedc4;border-radius:12px;padding:12px;text-align:center;margin-top:8px}.cost-total strong{display:block;font-size:25px;margin-top:4px}
+.result{background:#f0f6eb;border:1px solid #d9e6cf;border-radius:12px;padding:12px;margin-top:10px;line-height:1.6;font-size:13px}.result strong{color:var(--green)}.muted{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.stat{background:#f5f7ef;border:1px solid var(--line);border-radius:12px;padding:10px}.stat span{display:block;font-size:11px;color:var(--muted);margin-bottom:5px}.stat strong{font-size:18px;color:var(--green)}
+.tool-panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.tool-panel h2{margin:0 0 18px}.tool-panel .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.tool-panel .field label{font-size:13px}.wide-result{margin-top:18px;padding:18px;border-radius:14px;background:#eef5e8;border:1px solid #dbe8d0;line-height:1.8}.conversion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+@media(max-width:1250px){.sticker-layout{grid-template-columns:minmax(250px,340px) minmax(320px,1fr)}.rightcol{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rightcol .card{margin:0}}
+@media(max-width:850px){.topbar{height:auto;align-items:flex-start;flex-direction:column;gap:10px}.brand{min-width:0}.topnav{width:100%}.shell{grid-template-columns:1fr;padding:10px}.sidebar{min-height:0;display:flex;overflow:auto;gap:4px;padding:8px}.sideitem{white-space:nowrap;margin:0;padding:10px}.promo{display:none}.sticker-layout{grid-template-columns:1fr}.rightcol{grid-column:auto;grid-template-columns:1fr 1fr}.pagehead{align-items:flex-start;flex-direction:column}.head-actions{flex-wrap:wrap}}
+@media(max-width:560px){.rightcol{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}.pagehead h1{font-size:22px}.stats{grid-template-columns:1fr 1fr}.topnav .navbtn{padding:10px}.headicon{width:42px;height:42px;font-size:22px}}
 </style>
 </head>
 <body>
-<header><h1>Print Design Calculator</h1><p>Useful tools for printing and graphic design</p></header>
-<div class="container">
-  <div class="tabs">
-    <button class="tab active" data-tab="unit">Unit Converter</button>
-    <button class="tab" data-tab="dpi">DPI Calculator</button>
-    <button class="tab" data-tab="sticker">Sticker Layout</button>
-  </div>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">▰</div><div><strong>Print Design <span class="pro">PRO</span><br>Calculator</strong><small>Design · Calculate · Plan · Print</small></div></div>
+  <nav class="topnav">
+    <button class="navbtn active" data-open="dashboard">⌂ Dashboard</button>
+    <button class="navbtn" data-open="sticker">▱ Sticker Layout</button>
+    <button class="navbtn" data-open="unit">⇄ Unit Converter</button>
+    <button class="navbtn" data-open="dpi">▦ DPI Calculator</button>
+    <button class="navbtn" data-open="sizes">⛶ Print Size Guide</button>
+    <button class="navbtn" data-open="cost">₹ Cost & Pricing</button>
+  </nav>
+  <div class="user">● &nbsp; Profile</div>
+</header>
+<div class="shell">
+  <aside class="sidebar">
+    <div style="width:100%">
+      <button class="sideitem" data-open="dashboard" style="width:100%;border:0;background:transparent;text-align:left"> <span class="sideicon">⌂</span>Dashboard</button>
+      <button class="sideitem active" data-open="sticker" style="width:100%;border:0;text-align:left"><span class="sideicon">▱</span>Sticker Layout</button>
+      <button class="sideitem" data-open="unit" style="width:100%;border:0;background:transparent;text-align:left"><span class="sideicon">⇄</span>Unit Converter</button>
+      <button class="sideitem" data-open="dpi" style="width:100%;border:0;background:transparent;text-align:left"><span class="sideicon">▦</span>DPI Calculator</button>
+      <button class="sideitem" data-open="sizes" style="width:100%;border:0;background:transparent;text-align:left"><span class="sideicon">⛶</span>Print Size Guide</button>
+      <button class="sideitem" data-open="cost" style="width:100%;border:0;background:transparent;text-align:left"><span class="sideicon">₹</span>Cost & Pricing</button>
+      <div class="sideitem"><span class="sideicon">▤</span>Paper & Finishing</div>
+      <div class="sideitem"><span class="sideicon">▱</span>Saved Projects</div>
+      <div class="promo"><div class="printer">🖨️</div><strong>Print Tools Suite</strong><small>Plan · Calculate · Preview · Produce</small></div>
+    </div>
+  </aside>
+  <main>
+    <div class="pagehead"><div><span class="headicon">▱</span><span style="display:inline-block;vertical-align:middle"><h1 id="pageTitle">Sticker Layout Calculator</h1><p id="pageSubtitle">Plan, preview and calculate your sticker printing layout and production.</p></span></div><div class="head-actions"><button class="softbtn" id="newButton">＋ New</button><button class="softbtn" id="saveButton">▣ Save</button><button class="softbtn" id="exportButton">⇧ Export</button></div></div>
 
-  <section class="panel active" id="unit">
-    <h2>Unit Converter</h2>
-    <div class="grid">
-      <div class="field"><label>Conversion Mode</label><select id="unitMode"><option value="corel">CorelDRAW Units</option><option value="all">All Units</option></select></div>
-      <div class="field"><label>Enter Value</label><input type="number" id="unitValue" value="1" min="0" step="any"></div>
-      <div class="field"><label>From Unit</label><select id="unitFrom"></select></div>
-      <div class="field"><label>Pixel DPI</label><input type="number" id="unitDpi" value="300" min="1"></div>
-    </div>
-    <div class="result" id="unitResult">Conversion results will appear here.</div>
-    <div class="preview-wrap">
-      <div class="preview-title">Visual Measurement Preview</div>
-      <svg id="unitPreview" viewBox="0 0 600 150" width="100%" role="img" aria-label="Measurement preview"></svg>
-      <p class="small" id="unitPreviewText">Enter a value to see its measurement.</p>
-    </div>
-    <h3>All Conversion Results</h3><div id="unitResultsGrid" class="grid"></div>
-  </section>
-
-  <section class="panel" id="dpi">
-    <h2>DPI Calculator</h2>
-    <div class="grid">
-      <div class="field"><label>Image Width (Pixels)</label><input type="number" id="pixelWidth" value="3000" min="1"></div>
-      <div class="field"><label>Image Height (Pixels)</label><input type="number" id="pixelHeight" value="4500" min="1"></div>
-      <div class="field"><label>Required DPI</label><input type="number" id="requiredDpi" value="300" min="1"></div>
-    </div>
-    <button class="primary" id="dpiButton">Calculate Print Size</button>
-    <div class="result" id="dpiResult">Print size will appear here.</div>
-  </section>
-
-  <section class="panel" id="sticker">
-    <h2>Sticker Layout Calculator</h2>
-    <div class="grid">
-      <div class="field"><label>Sheet Width (inches)</label><input type="number" id="sheetWidth" value="13" min="0.01" step="any"></div>
-      <div class="field"><label>Sheet Height (inches)</label><input type="number" id="sheetHeight" value="19" min="0.01" step="any"></div>
-      <div class="field"><label>Sticker Width (inches)</label><input type="number" id="stickerWidth" value="2" min="0.01" step="any"></div>
-      <div class="field"><label>Sticker Height (inches)</label><input type="number" id="stickerHeight" value="3" min="0.01" step="any"></div>
-      <div class="field"><label>Gap Between Stickers (inches)</label><input type="number" id="stickerGap" value="0.1" min="0" step="any"></div>
-      <div class="field"><label>Outer Margin (inches)</label><input type="number" id="outerMargin" value="0.25" min="0" step="any"></div>
-      <div class="field"><label>Preview Orientation</label><select id="orientation"><option value="best">Best Count</option><option value="portrait">Sticker Portrait</option><option value="landscape">Sticker Landscape</option></select></div>
-    </div>
-    <button class="primary" id="layoutButton">Calculate Layout</button>
-    <div class="result" id="stickerResult">Enter your sheet and sticker dimensions to calculate.</div>
-    <div class="stats">
-      <div class="stat"><span>Stickers per Sheet</span><strong id="totalCount">0</strong></div>
-      <div class="stat"><span>Columns</span><strong id="columnCount">0</strong></div>
-      <div class="stat"><span>Rows</span><strong id="rowCount">0</strong></div>
-      <div class="stat"><span>Selected Layout</span><strong id="selectedLayout">-</strong></div>
-    </div>
-    <div class="preview-wrap">
-      <div class="preview-title">Sheet Preview</div>
-      <svg id="sheetPreview" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sticker sheet layout preview"><text x="300" y="400" text-anchor="middle" fill="#64748b">Your layout preview will appear here</text></svg>
-      <p class="small">Preview is a layout guide. Actual print dimensions are based on the values entered.</p>
-    </div>
-
-    <div class="section-gap">
-      <h2>Sticker Production / Quantity Calculator</h2>
-      <div class="grid">
-        <div class="field">
-          <label>What do you want to calculate?</label>
-          <select id="productionMode">
-            <option value="sheets">I know the number of sheets</option>
-            <option value="stickers">I know the required sticker quantity</option>
-          </select>
+    <section class="panel active" id="sticker">
+      <div class="tooltabs"><button class="tooltab active">▦ Layout & Quantity</button><button class="tooltab">▱ Sheet & Sticker Size</button><button class="tooltab">▤ Paper & Finishing</button><button class="tooltab">₹ Pricing & Cost</button><button class="tooltab">☷ Advanced</button></div>
+      <div class="sticker-layout">
+        <div class="leftcol">
+          <div class="card section-card">
+            <div class="section-title"><span>▤</span>Sheet Size</div>
+            <div class="fields">
+              <div class="field"><label>Sheet Width</label><input type="number" id="sheetWidth" value="13" min=".01" step="any"></div>
+              <div class="field"><label>Sheet Height</label><input type="number" id="sheetHeight" value="19" min=".01" step="any"></div>
+            </div>
+          </div>
+          <div class="card section-card">
+            <div class="section-title"><span>▱</span>Sticker Size</div>
+            <div class="fields">
+              <div class="field"><label>Sticker Width</label><input type="number" id="stickerWidth" value="2" min=".01" step="any"></div>
+              <div class="field"><label>Sticker Height</label><input type="number" id="stickerHeight" value="3" min=".01" step="any"></div>
+            </div>
+          </div>
+          <div class="card section-card">
+            <div class="section-title"><span>▧</span>Gap / Margin</div>
+            <div class="fields">
+              <div class="field"><label>Horizontal Gap (in)</label><input type="number" id="stickerGap" value=".1" min="0" step="any"></div>
+              <div class="field"><label>Outer Margin (in)</label><input type="number" id="outerMargin" value=".25" min="0" step="any"></div>
+            </div>
+          </div>
+          <div class="card section-card">
+            <div class="section-title"><span>↔</span>Orientation</div>
+            <select id="orientation" style="width:100%;padding:10px;border:1px solid #d9d3c9;border-radius:10px;background:#fff"><option value="best">Best Count (auto choose)</option><option value="portrait">Sticker Portrait</option><option value="landscape">Sticker Landscape</option></select>
+          </div>
+          <div class="card section-card qty-card">
+            <div class="section-title" style="background:#ffebd0"><span>▰</span>Production Quantity</div>
+            <div class="field"><label>What do you know?</label><select id="productionMode"><option value="stickers">I want total sticker quantity</option><option value="sheets">I have a fixed number of sheets</option></select></div>
+            <div class="qtyrow"><span id="productionQuantityLabel">Required stickers</span><input type="number" id="productionQuantity" value="10000" min="1" step="1"></div>
+            <div class="muted" id="productionResult">Calculate the layout to see production quantity.</div>
+          </div>
+          <div class="actions"><button class="primary" id="layoutButton">▦ Calculate Layout</button><button class="secondary" id="resetButton">↻ Reset</button></div>
         </div>
-        <div class="field">
-          <label id="productionQuantityLabel">Number of Sheets</label>
-          <input type="number" id="productionQuantity" value="500" min="1" step="1">
+        <div class="card preview-card">
+          <div class="preview-head"><h2>◉ Layout Preview</h2><span class="zoom">Live sheet preview · inches</span></div>
+          <svg id="sheetPreview" viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sticker sheet layout preview"><text x="300" y="400" text-anchor="middle" fill="#69766d">Your layout preview will appear here</text></svg>
+          <p class="muted">Preview is a layout guide. Actual print dimensions are based on the values entered.</p>
+          <div class="result" id="stickerResult">Enter your sheet and sticker dimensions to calculate.</div>
+        </div>
+        <div class="rightcol">
+          <div class="card summary-card">
+            <div class="summary-title">▦ Layout Result</div>
+            <div class="summary-grid"><div class="summary-metric"><b id="columnCount">0</b><small>Columns</small></div><div class="summary-metric"><b id="rowCount">0</b><small>Rows</small></div><div class="summary-metric"><b id="totalCount">0</b><small>Stickers / Sheet</small></div></div>
+          </div>
+          <div class="card summary-card">
+            <div class="summary-title">◉ Production Summary</div>
+            <div class="summary-line"><span>Required Stickers</span><strong id="requiredSummary">10,000</strong></div>
+            <div class="summary-line"><span>Sheets Needed</span><strong id="sheetsSummary">—</strong></div>
+            <div class="summary-line"><span>Total Stickers</span><strong id="totalSummary">—</strong></div>
+            <div class="summary-line"><span>Extra Stickers</span><strong id="extraSummary">—</strong></div>
+          </div>
+          <div class="card summary-card">
+            <div class="summary-title">▤ Paper & Finishing</div>
+            <div class="field"><label>Paper Type</label><select id="paperType"><option>Sticker Paper (Glossy)</option><option>Sticker Paper (Matte)</option><option>Vinyl</option><option>Transparent</option><option>Custom</option></select></div>
+            <div class="field" style="margin-top:9px"><label>Finishing</label><select id="finishing"><option>Die Cut (Individual)</option><option>Kiss Cut</option><option>Sheet Cut</option><option>Lamination</option><option>None</option></select></div>
+          </div>
+          <div class="card summary-card cost-card">
+            <div class="summary-title" style="background:#ffebd0">₹ Cost Summary</div>
+            <div class="fields"><div class="field"><label>Cost per Sheet (₹)</label><input type="number" id="costPerSheet" value="12" min="0" step="any"></div><div class="field"><label>Additional Cost (₹)</label><input type="number" id="additionalCost" value="0" min="0" step="any"></div></div>
+            <div class="cost-total"><small>Total Production Cost</small><strong id="costTotal">₹0.00</strong></div>
+          </div>
+          <div class="actions"><button class="secondary" id="downloadReport">↓ Download Report</button></div>
         </div>
       </div>
-      <div class="result" id="productionResult">Calculate the sticker layout to see production quantity.</div>
-    </div>
-  </section>
+    </section>
+
+    <section class="panel" id="unit">
+      <div class="tool-panel"><h2>⇄ Unit Converter</h2><div class="grid">
+        <div class="field"><label>Conversion Mode</label><select id="unitMode"><option value="corel">CorelDRAW Units</option><option value="all">All Units</option></select></div>
+        <div class="field"><label>Enter Value</label><input type="number" id="unitValue" value="1" min="0" step="any"></div>
+        <div class="field"><label>From Unit</label><select id="unitFrom"></select></div>
+        <div class="field"><label>Pixel DPI</label><input type="number" id="unitDpi" value="300" min="1"></div>
+      </div><div class="wide-result" id="unitResult">Conversion results will appear here.</div><h3>All Conversion Results</h3><div id="unitResultsGrid" class="conversion-grid"></div><div class="card" style="margin-top:16px"><strong>Visual Measurement Preview</strong><svg id="unitPreview" viewBox="0 0 600 150" width="100%" aria-label="Measurement preview"></svg><p class="muted" id="unitPreviewText">Enter a value to see its measurement.</p></div></div>
+    </section>
+
+    <section class="panel" id="dpi">
+      <div class="tool-panel"><h2>▦ DPI Calculator</h2><div class="grid">
+        <div class="field"><label>Image Width (Pixels)</label><input type="number" id="pixelWidth" value="3000" min="1"></div>
+        <div class="field"><label>Image Height (Pixels)</label><input type="number" id="pixelHeight" value="4500" min="1"></div>
+        <div class="field"><label>Required DPI</label><input type="number" id="requiredDpi" value="300" min="1"></div>
+      </div><button class="primary" id="dpiButton">Calculate Print Size</button><div class="wide-result" id="dpiResult">Print size will appear here.</div></div>
+    </section>
+
+    <section class="panel" id="sizes"><div class="tool-panel"><h2>⛶ Print Size Guide</h2><p class="muted">Common print sizes for quick reference.</p><div class="conversion-grid" id="sizeGuide"></div></div></section>
+    <section class="panel" id="cost"><div class="tool-panel"><h2>₹ Cost & Pricing</h2><p>Use the Sticker Layout screen to calculate sheets, then enter cost per sheet and additional charges to see the production estimate.</p><div class="wide-result">The cost summary is available in the right panel of Sticker Layout.</div><button class="primary" data-open="sticker">Open Sticker Layout & Pricing</button></div></section>
+  </main>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-
-document.querySelectorAll(".tab").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-    button.classList.add("active");
-    $(button.dataset.tab).classList.add("active");
-  });
-});
-
-const CORELDRAW_UNITS = [
-  ["Inches",25.4],["Millimeters",1],["Picas",25.4/6],["Points",25.4/72],
-  ["Pixels",null],["Ciceros",25.4*12/72],["Didots",0.3759715],
-  ["Feet",304.8],["Yards",914.4],["Miles",1609344],["Centimeters",10],
-  ["Meters",1000],["Kilometers",1000000],["Q",0.25],["H",0.1]
-];
-const ALL_UNITS = [...CORELDRAW_UNITS,["Micrometers",0.001],["Nanometers",0.000001]];
-
+const $=id=>document.getElementById(id);
+function openPanel(id){
+ document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));
+ document.querySelectorAll("[data-open]").forEach(b=>b.classList.toggle("active",b.dataset.open===id));
+ const names={dashboard:"Dashboard",sticker:"Sticker Layout Calculator",unit:"Unit Converter",dpi:"DPI Calculator",sizes:"Print Size Guide",cost:"Cost & Pricing"};
+ $("pageTitle").textContent=names[id]||"Print Design Calculator";
+ $("pageSubtitle").textContent=id==="sticker"?"Plan, preview and calculate your sticker printing layout and production.":"Professional tools for print, sticker and production planning.";
+ if(id==="dashboard") openPanel("sticker");
+}
+document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openPanel(b.dataset.open)));
+const CORELDRAW_UNITS=[["Inches",25.4],["Millimeters",1],["Picas",25.4/6],["Points",25.4/72],["Pixels",null],["Ciceros",25.4*12/72],["Didots",0.3759715],["Feet",304.8],["Yards",914.4],["Miles",1609344],["Centimeters",10],["Meters",1000],["Kilometers",1000000],["Q",.25],["H",.1]];
+const ALL_UNITS=[...CORELDRAW_UNITS,["Micrometers",.001],["Nanometers",.000001]];
 function convertUnit(){
-  const value=Number($("unitValue").value), dpi=Number($("unitDpi").value);
-  const mode=$("unitMode").value, fromSelect=$("unitFrom");
-  const units=mode==="corel"?CORELDRAW_UNITS:ALL_UNITS;
-  const currentUnit=fromSelect.value;
-  if(fromSelect.dataset.mode!==mode){
-    fromSelect.innerHTML=units.map(([name])=>`<option value="${name}">${name}</option>`).join("");
-    fromSelect.dataset.mode=mode;
-    fromSelect.value=units.some(u=>u[0]===currentUnit)?currentUnit:"Inches";
-  }
-  if(!Number.isFinite(value)||value<0||!Number.isFinite(dpi)||dpi<=0){
-    $("unitResult").textContent="Please enter valid values and DPI.";
-    $("unitResultsGrid").innerHTML="";return;
-  }
-  const selected=units.find(u=>u[0]===fromSelect.value);
-  if(!selected)return;
-  const mmPerUnit=selected[0]==="Pixels"?25.4/dpi:selected[1];
-  const mm=value*mmPerUnit;
-  $("unitResult").innerHTML=`<strong>${value.toLocaleString()} ${fromSelect.value}</strong> = <strong>${mm.toLocaleString(undefined,{maximumFractionDigits:8})} mm</strong>`;
-  $("unitResultsGrid").innerHTML=units.map(([name,factor])=>{
-    const result=name==="Pixels"?mm*dpi/25.4:mm/factor;
-    return `<div class="stat"><span>${name}</span><strong>${result.toLocaleString(undefined,{maximumFractionDigits:6})}</strong></div>`;
-  }).join("");
-  const inches=mm/25.4, previewWidth=Math.min(440,Math.max(4,inches*100));
-  $("unitPreview").innerHTML=`<line x1="80" y1="65" x2="${80+previewWidth}" y2="65" stroke="#2563eb" stroke-width="5"/><line x1="80" y1="48" x2="80" y2="82" stroke="#2563eb" stroke-width="3"/><line x1="${80+previewWidth}" y1="48" x2="${80+previewWidth}" y2="82" stroke="#2563eb" stroke-width="3"/><text x="300" y="110" text-anchor="middle" font-size="17" fill="#1e40af">${mm.toFixed(4)} mm</text>`;
-  $("unitPreviewText").textContent=`${value} ${fromSelect.value} | ${mm.toFixed(4)} mm`;
+ const value=Number($("unitValue").value),dpi=Number($("unitDpi").value),mode=$("unitMode").value,sel=$("unitFrom"),units=mode==="corel"?CORELDRAW_UNITS:ALL_UNITS,old=sel.value;
+ if(sel.dataset.mode!==mode){sel.innerHTML=units.map(([n])=>`<option value="${n}">${n}</option>`).join("");sel.dataset.mode=mode;sel.value=units.some(u=>u[0]===old)?old:"Inches";}
+ if(!Number.isFinite(value)||value<0||!Number.isFinite(dpi)||dpi<=0){$("unitResult").textContent="Please enter valid values and DPI.";return;}
+ const u=units.find(x=>x[0]===sel.value);if(!u)return;const mm=value*(u[0]==="Pixels"?25.4/dpi:u[1]);
+ $("unitResult").innerHTML=`<strong>${value.toLocaleString()} ${sel.value} = ${mm.toLocaleString(undefined,{maximumFractionDigits:8})} mm</strong>`;
+ $("unitResultsGrid").innerHTML=units.map(([n,f])=>`<div class="stat"><span>${n}</span><strong>${(n==="Pixels"?mm*dpi/25.4:mm/f).toLocaleString(undefined,{maximumFractionDigits:6})}</strong></div>`).join("");
+ const pw=Math.min(440,Math.max(4,mm/25.4*100));$("unitPreview").innerHTML=`<line x1="80" y1="65" x2="${80+pw}" y2="65" stroke="#26734e" stroke-width="5"/><line x1="80" y1="48" x2="80" y2="82" stroke="#26734e" stroke-width="3"/><line x1="${80+pw}" y1="48" x2="${80+pw}" y2="82" stroke="#26734e" stroke-width="3"/><text x="300" y="110" text-anchor="middle" font-size="17" fill="#155b3c">${mm.toFixed(4)} mm</text>`;
+ $("unitPreviewText").textContent=`${value} ${sel.value} | ${mm.toFixed(4)} mm`;
 }
-
 function calculateDPI(){
-  const w=Number($("pixelWidth").value),h=Number($("pixelHeight").value),dpi=Number($("requiredDpi").value);
-  if(w<=0||h<=0||dpi<=0||![w,h,dpi].every(Number.isFinite)){
-    $("dpiResult").textContent="Please enter valid positive values.";return;
-  }
-  const wi=w/dpi,hi=h/dpi;
-  $("dpiResult").innerHTML=`<strong>Print Width: ${wi.toFixed(2)} inches</strong><br><strong>Print Height: ${hi.toFixed(2)} inches</strong><br><span class="small">${(wi*25.4).toFixed(1)} × ${(hi*25.4).toFixed(1)} mm</span>`;
+ const w=Number($("pixelWidth").value),h=Number($("pixelHeight").value),dpi=Number($("requiredDpi").value);
+ if(![w,h,dpi].every(Number.isFinite)||w<=0||h<=0||dpi<=0){$("dpiResult").textContent="Please enter valid positive values.";return;}
+ const wi=w/dpi,hi=h/dpi;$("dpiResult").innerHTML=`<strong>Print Width: ${wi.toFixed(2)} inches</strong><br><strong>Print Height: ${hi.toFixed(2)} inches</strong><br>${(wi*25.4).toFixed(1)} × ${(hi*25.4).toFixed(1)} mm`;
 }
-
-function layoutCount(sw,sh,tw,th,gap,margin){
-  const uw=sw-2*margin,uh=sh-2*margin;
-  if(uw<=0||uh<=0)return {cols:0,rows:0,count:0};
-  const cols=Math.max(0,Math.floor((uw+gap)/(tw+gap)+1e-9));
-  const rows=Math.max(0,Math.floor((uh+gap)/(th+gap)+1e-9));
-  return {cols,rows,count:cols*rows};
-}
-
+function layoutCount(sw,sh,tw,th,gap,margin){const uw=sw-2*margin,uh=sh-2*margin;if(uw<=0||uh<=0)return{cols:0,rows:0,count:0};const cols=Math.max(0,Math.floor((uw+gap)/(tw+gap)+1e-9)),rows=Math.max(0,Math.floor((uh+gap)/(th+gap)+1e-9));return{cols,rows,count:cols*rows};}
+let currentLayout=0,currentSheets=0,currentTotal=0,currentExtra=0;
 function calculateSheet(){
-  const sw=Number($("sheetWidth").value),sh=Number($("sheetHeight").value);
-  const tw=Number($("stickerWidth").value),th=Number($("stickerHeight").value);
-  const gap=Number($("stickerGap").value),margin=Number($("outerMargin").value);
-  const mode=$("orientation").value;
-  if(![sw,sh,tw,th,gap,margin].every(Number.isFinite)||sw<=0||sh<=0||tw<=0||th<=0||gap<0||margin<0){
-    $("stickerResult").textContent="Please enter valid positive dimensions. Gap and margin cannot be negative.";
-    ["totalCount","columnCount","rowCount"].forEach(id=>$(id).textContent="0");
-    $("selectedLayout").textContent="-";$("sheetPreview").innerHTML="";calculateProduction(0);return;
-  }
-  const portrait=layoutCount(sw,sh,tw,th,gap,margin);
-  const landscape=layoutCount(sw,sh,th,tw,gap,margin);
-  let chosen,stickerW,stickerH,label;
-  if(mode==="portrait"){chosen=portrait;stickerW=tw;stickerH=th;label="Portrait";}
-  else if(mode==="landscape"){chosen=landscape;stickerW=th;stickerH=tw;label="Landscape";}
-  else if(portrait.count>=landscape.count){chosen=portrait;stickerW=tw;stickerH=th;label="Portrait";}
-  else{chosen=landscape;stickerW=th;stickerH=tw;label="Landscape";}
-  $("totalCount").textContent=chosen.count;
-  $("columnCount").textContent=chosen.cols;
-  $("rowCount").textContent=chosen.rows;
-  $("selectedLayout").textContent=label;
-  $("stickerResult").innerHTML=`<strong>Best Count: ${Math.max(portrait.count,landscape.count)} stickers per sheet</strong><br>Portrait: ${portrait.count} stickers (${portrait.cols} columns × ${portrait.rows} rows)<br>Landscape: ${landscape.count} stickers (${landscape.cols} columns × ${landscape.rows} rows)<br>Preview showing: <strong>${label}</strong>`;
-  drawSheet(sw,sh,stickerW,stickerH,gap,margin,chosen);
-  calculateProduction(chosen.count);
+ const sw=Number($("sheetWidth").value),sh=Number($("sheetHeight").value),tw=Number($("stickerWidth").value),th=Number($("stickerHeight").value),gap=Number($("stickerGap").value),margin=Number($("outerMargin").value),mode=$("orientation").value;
+ if(![sw,sh,tw,th,gap,margin].every(Number.isFinite)||sw<=0||sh<=0||tw<=0||th<=0||gap<0||margin<0){$("stickerResult").textContent="Please enter valid dimensions. Gap and margin cannot be negative.";return;}
+ const p=layoutCount(sw,sh,tw,th,gap,margin),l=layoutCount(sw,sh,th,tw,gap,margin);let chosen,w,h,label;
+ if(mode==="portrait"){chosen=p;w=tw;h=th;label="Portrait";}else if(mode==="landscape"){chosen=l;w=th;h=tw;label="Landscape";}else if(p.count>=l.count){chosen=p;w=tw;h=th;label="Portrait";}else{chosen=l;w=th;h=tw;label="Landscape";}
+ currentLayout=chosen.count;$("totalCount").textContent=chosen.count;$("columnCount").textContent=chosen.cols;$("rowCount").textContent=chosen.rows;
+ $("stickerResult").innerHTML=`<strong>${chosen.count} stickers per sheet</strong><br>Portrait: ${p.count} (${p.cols} columns × ${p.rows} rows)<br>Landscape: ${l.count} (${l.cols} columns × ${l.rows} rows)<br>Preview: ${label}`;
+ drawSheet(sw,sh,w,h,gap,margin,chosen);calculateProduction();
 }
-
 function drawSheet(sw,sh,tw,th,gap,margin,layout){
-  const svg=$("sheetPreview"),scale=Math.min(540/sw,700/sh);
-  const sheetW=sw*scale,sheetH=sh*scale,ox=(600-sheetW)/2,oy=(760-sheetH)/2;
-  let content=`<rect x="${ox}" y="${oy}" width="${sheetW}" height="${sheetH}" fill="#fff" stroke="#334155" stroke-width="2"/>`;
-  const mx=margin*scale;
-  content+=`<rect x="${ox+mx}" y="${oy+mx}" width="${Math.max(0,sheetW-2*mx)}" height="${Math.max(0,sheetH-2*mx)}" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/>`;
-  let number=1;
-  for(let r=0;r<layout.rows;r++){
-    for(let c=0;c<layout.cols;c++){
-      const x=ox+mx+c*(tw+gap)*scale,y=oy+mx+r*(th+gap)*scale,w=tw*scale,h=th*scale;
-      content+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>`;
-      const fs=Math.max(8,Math.min(16,Math.min(w,h)*0.28));
-      content+=`<text x="${x+w/2}" y="${y+h/2}" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-family="Arial" fill="#1e40af">${number}</text>`;
-      number++;
-    }
-  }
-  svg.setAttribute("viewBox","0 0 600 800");svg.innerHTML=content;
+ const svg=$("sheetPreview"),scale=Math.min(520/sw,690/sh),sheetW=sw*scale,sheetH=sh*scale,ox=(600-sheetW)/2,oy=(760-sheetH)/2;
+ let s=`<rect x="${ox}" y="${oy}" width="${sheetW}" height="${sheetH}" rx="3" fill="#fff" stroke="#506354" stroke-width="2"/><text x="300" y="${oy-15}" text-anchor="middle" fill="#155b3c" font-size="17" font-weight="bold">${sw.toFixed(2)} in</text><text x="${ox+sheetW+12}" y="${oy+sheetH/2}" fill="#155b3c" font-size="16">${sh.toFixed(2)} in</text>`;
+ const m=margin*scale;s+=`<rect x="${ox+m}" y="${oy+m}" width="${Math.max(0,sheetW-2*m)}" height="${Math.max(0,sheetH-2*m)}" fill="none" stroke="#b6c3ad" stroke-dasharray="5 4"/>`;
+ let n=1;for(let r=0;r<layout.rows;r++)for(let c=0;c<layout.cols;c++){const x=ox+m+c*(tw+gap)*scale,y=oy+m+r*(th+gap)*scale,w=tw*scale,h=th*scale;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#fce8d8" stroke="#d8874e" stroke-width="1.5"/><text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" font-size="${Math.max(9,Math.min(18,w*.28))}" font-weight="bold" fill="#155b3c">${n++}</text>`;}
+ svg.innerHTML=s;
 }
-
-function calculateProduction(stickersPerSheet){
-  const mode=$("productionMode").value;
-  const qty=Math.floor(Number($("productionQuantity").value));
-  $("productionQuantityLabel").textContent=mode==="sheets"?"Number of Sheets":"Required Sticker Quantity";
-  if(!Number.isFinite(qty)||qty<1||stickersPerSheet<1){
-    $("productionResult").textContent="Please enter a valid quantity and calculate a layout with at least one sticker per sheet.";return;
-  }
-  if(mode==="sheets"){
-    const total=qty*stickersPerSheet;
-    $("productionResult").innerHTML=`<strong>${qty.toLocaleString()} sheets × ${stickersPerSheet.toLocaleString()} stickers</strong><br>Total stickers to be produced: <strong>${total.toLocaleString()}</strong>`;
-  }else{
-    const sheets=Math.ceil(qty/stickersPerSheet),total=sheets*stickersPerSheet,extra=total-qty;
-    $("productionResult").innerHTML=`Required stickers: <strong>${qty.toLocaleString()}</strong><br>Stickers per sheet: <strong>${stickersPerSheet.toLocaleString()}</strong><br>Full sheets required: <strong>${sheets.toLocaleString()}</strong><br>Total stickers produced: <strong>${total.toLocaleString()}</strong><br>Extra stickers: <strong>${extra.toLocaleString()}</strong>`;
-  }
+function calculateProduction(){
+ const mode=$("productionMode").value,qty=Math.floor(Number($("productionQuantity").value)),per=currentLayout;
+ $("productionQuantityLabel").textContent=mode==="sheets"?"Number of Sheets":"Required stickers";
+ if(!Number.isFinite(qty)||qty<1||per<1){$("productionResult").textContent="Enter a valid quantity and calculate a layout.";return;}
+ if(mode==="sheets"){currentSheets=qty;currentTotal=qty*per;currentExtra=0;}else{currentSheets=Math.ceil(qty/per);currentTotal=currentSheets*per;currentExtra=currentTotal-qty;}
+ const required=mode==="stickers"?qty:currentTotal;
+ $("productionResult").innerHTML=mode==="sheets"?`${qty.toLocaleString()} sheets × ${per} stickers = <strong>${currentTotal.toLocaleString()} stickers</strong>`:`<strong>${currentSheets.toLocaleString()} sheets needed</strong> · ${currentTotal.toLocaleString()} produced · ${currentExtra.toLocaleString()} extra`;
+ $("requiredSummary").textContent=required.toLocaleString();$("sheetsSummary").textContent=currentSheets.toLocaleString();$("totalSummary").textContent=currentTotal.toLocaleString();$("extraSummary").textContent=currentExtra.toLocaleString();
+ updateCost();
 }
-
-["unitMode","unitValue","unitFrom","unitDpi"].forEach(id=>{$(id).addEventListener("input",convertUnit);$(id).addEventListener("change",convertUnit);});
-$("dpiButton").addEventListener("click",calculateDPI);
-$("layoutButton").addEventListener("click",calculateSheet);
+function updateCost(){const cps=Math.max(0,Number($("costPerSheet").value)||0),extra=Math.max(0,Number($("additionalCost").value)||0);$("costTotal").textContent="₹"+(currentSheets*cps+extra).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function resetSticker(){ $("sheetWidth").value=13;$("sheetHeight").value=19;$("stickerWidth").value=2;$("stickerHeight").value=3;$("stickerGap").value=.1;$("outerMargin").value=.25;$("orientation").value="best";$("productionMode").value="stickers";$("productionQuantity").value=10000;$("costPerSheet").value=12;$("additionalCost").value=0;calculateSheet();}
+function report(){const txt=`PRINT DESIGN CALCULATOR - PRODUCTION REPORT\nSheet: ${$("sheetWidth").value} x ${$("sheetHeight").value} in\nSticker: ${$("stickerWidth").value} x ${$("stickerHeight").value} in\nGap: ${$("stickerGap").value} in | Margin: ${$("outerMargin").value} in\nStickers per sheet: ${currentLayout}\nSheets needed: ${currentSheets}\nTotal stickers: ${currentTotal}\nExtra stickers: ${currentExtra}\nPaper: ${$("paperType").value}\nFinishing: ${$("finishing").value}\nEstimated cost: ${$("costTotal").textContent}`;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="print-production-report.txt";a.click();URL.revokeObjectURL(a.href);}
+["unitMode","unitValue","unitFrom","unitDpi"].forEach(id=>{ $(id).addEventListener("input",convertUnit);$(id).addEventListener("change",convertUnit);});
+$("dpiButton").addEventListener("click",calculateDPI);$("layoutButton").addEventListener("click",calculateSheet);
 ["sheetWidth","sheetHeight","stickerWidth","stickerHeight","stickerGap","outerMargin","orientation"].forEach(id=>$(id).addEventListener("change",calculateSheet));
-$("productionMode").addEventListener("change",()=>calculateProduction(Number($("totalCount").textContent)));
-$("productionQuantity").addEventListener("input",()=>calculateProduction(Number($("totalCount").textContent)));
-
+$("productionMode").addEventListener("change",calculateProduction);$("productionQuantity").addEventListener("input",calculateProduction);
+["costPerSheet","additionalCost"].forEach(id=>$(id).addEventListener("input",updateCost));
+$("resetButton").addEventListener("click",resetSticker);$("downloadReport").addEventListener("click",report);
+$("newButton").addEventListener("click",resetSticker);$("saveButton").addEventListener("click",()=>alert("Project saving will be added in a later version. For now, use Download Report to keep a copy."));$("exportButton").addEventListener("click",report);
+$("sizeGuide").innerHTML=[["Visiting Card","3.5 × 2 in"],["A4","8.27 × 11.69 in"],["A5","5.83 × 8.27 in"],["A3","11.69 × 16.54 in"],["A2","16.54 × 23.39 in"],["A1","23.39 × 33.11 in"],["A0","33.11 × 46.81 in"],["Letter","8.5 × 11 in"],["Legal","8.5 × 14 in"]].map(([n,v])=>`<div class="stat"><span>${n}</span><strong>${v}</strong></div>`).join("");
 convertUnit();calculateDPI();calculateSheet();
 </script>
 </body>
