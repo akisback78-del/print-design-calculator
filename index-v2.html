@@ -301,10 +301,11 @@ $('sendFeedback').onclick=async()=>{
  if(message.length<10){status.textContent='Please describe the issue in at least 10 characters.';return}
  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent='Please enter a valid email address or leave it blank.';return}
  const btn=$('sendFeedback');btn.disabled=true;btn.textContent='Submitting…';status.textContent='Sending your feedback securely…';
- const {data,error}=await sb.from('feedback_messages').insert({category,tool_name:tool,message,contact_email:email||null,user_id:currentUser?.id||null}).select('id').single();
+ const reference=crypto.randomUUID();
+ const {error}=await sb.from('feedback_messages').insert({id:reference,category,tool_name:tool,message,contact_email:email||null,user_id:currentUser?.id||null});
  btn.disabled=false;btn.textContent='Submit complaint / feedback';
  if(error){status.textContent='Could not submit right now. Please try again later. ('+error.message+')';return}
- $('feedbackMessage').value='';$('feedbackEmail').value='';status.textContent='Thank you! Your feedback has been submitted. Reference: '+data.id.slice(0,8).toUpperCase()+'.';
+ $('feedbackMessage').value='';$('feedbackEmail').value='';status.textContent='Thank you! Your feedback has been submitted. Reference: '+reference.slice(0,8).toUpperCase()+'.';
 };
 // Help Center live search
 const guideSearch=$('guideSearch');
