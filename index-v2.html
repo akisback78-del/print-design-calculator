@@ -314,7 +314,7 @@ $('sendFeedback').onclick=async()=>{
  $('feedbackMessage').value='';$('feedbackEmail').value='';status.textContent='Thank you! Your feedback has been submitted. Reference: '+reference.slice(0,8).toUpperCase()+'.';
 };
 // Private admin feedback inbox. Database RLS is the actual access-control boundary.
-const ADMIN_FEEDBACK_EMAIL='neelamgraphics99@gmail.com';
+const ADMIN_FEEDBACK_EMAIL='akisback78@gmail.com';
 async function loadAdminFeedback(){
  const panel=$('adminFeedbackPanel'),list=$('adminFeedbackList');
  if(!currentUser||String(currentUser.email||'').toLowerCase()!==ADMIN_FEEDBACK_EMAIL){panel.style.display='none';return}
